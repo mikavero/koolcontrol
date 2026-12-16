@@ -30,9 +30,9 @@ const emit = defineEmits<{ refresh: []; logout: []; openMode: []; openSpeed: [] 
         <div class="flex items-center gap-2">
           <button type="button" class="grid h-9 min-w-10 place-items-center rounded-xl border border-slate-600 bg-slate-700 text-xl text-slate-50 disabled:opacity-70" :disabled="refreshing" @click="emit('refresh')">
             <span v-if="refreshing" class="text-sm">...</span>
-            <span v-else aria-label="Refresh">↻</span>
+            <span v-else aria-label="Actualiser">↻</span>
           </button>
-          <button type="button" class="rounded-xl border border-slate-600 bg-slate-700 px-4 py-2.5 text-sm font-semibold text-slate-50" @click="emit('logout')">Logout</button>
+          <button type="button" class="rounded-xl border border-slate-600 bg-slate-700 px-4 py-2.5 text-sm font-semibold text-slate-50" @click="emit('logout')">Déconnexion</button>
         </div>
       </div>
       <div v-if="canChangeMode || canChangeSpeed" class="flex items-center justify-between gap-3">

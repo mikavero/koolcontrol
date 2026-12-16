@@ -3,7 +3,7 @@ import { computed } from "vue"
 import { formatLastSync } from "../domain/formatLastSync"
 
 const props = defineProps<{ lastSync: string | null }>()
-const label = computed(() => props.lastSync ? `Last sync: ${formatLastSync(props.lastSync)}` : "No sync available")
+const label = computed(() => props.lastSync ? `Dernière synchro : ${formatLastSync(props.lastSync)}` : "Aucune synchronisation disponible")
 </script>
 
 <template>

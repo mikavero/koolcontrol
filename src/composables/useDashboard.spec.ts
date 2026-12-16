@@ -70,7 +70,7 @@ describe("createDashboard", () => {
     const invalid = controller({ getProjects: vi.fn(async () => [{ name: "House" } as Project]) })
     await invalid.dashboard.load()
     expect(invalid.dashboard.status.value).toBe("error")
-    expect(invalid.dashboard.error.value).toBe("Unable to load data")
+    expect(invalid.dashboard.error.value).toBe("Impossible de charger les données")
     expect(invalid.dependencies.getSensors).not.toHaveBeenCalled()
   })
 
@@ -79,7 +79,7 @@ describe("createDashboard", () => {
     await dashboard.load()
     expect(dashboard.status.value).toBe("ready")
     expect(dashboard.sensors.value).toHaveLength(2)
-    expect(dashboard.weatherError.value).toBe("Unable to load weather")
+    expect(dashboard.weatherError.value).toBe("Impossible de charger la météo")
     expect(dashboard.weather.value).toBeNull()
   })
 
@@ -104,7 +104,7 @@ describe("createDashboard", () => {
     dependencies.changeSensorTemperature.mockRejectedValueOnce(new ApiError(500, null))
     await dashboard.changeTemperature(11, 22)
     expect(dashboard.sensors.value[0]?.setpoint_temperature).toBe(20)
-    expect(dashboard.actionError.value).toBe("Unable to save the change")
+    expect(dashboard.actionError.value).toBe("Impossible d'enregistrer la modification")
 
     await dashboard.changeTemperature(11, 22)
     expect(dashboard.sensors.value[0]?.setpoint_temperature).toBe(22)

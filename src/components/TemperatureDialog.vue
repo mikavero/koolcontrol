@@ -10,7 +10,7 @@ const temperature = ref(initialTemperature(props.initial))
 
 <template>
   <DialogShell labelled-by="temperature-title" @close="emit('close')">
-    <h2 id="temperature-title" class="text-center text-lg font-bold text-slate-50">Modify temperature</h2>
+    <h2 id="temperature-title" class="text-center text-lg font-bold text-slate-50">Modifier la température</h2>
     <p class="mb-4 text-center text-sm text-slate-400">{{ sensorName }}</p>
     <p class="mb-2 text-center text-5xl font-extrabold text-blue-400">{{ temperature.toFixed(1) }}<span class="text-2xl text-slate-400">°C</span></p>
     <p class="mb-6 text-center text-xs text-slate-500">{{ MIN_TEMPERATURE }}°C - {{ MAX_TEMPERATURE }}°C</p>
@@ -22,8 +22,8 @@ const temperature = ref(initialTemperature(props.initial))
       <button v-for="preset in TEMPERATURE_PRESETS" :key="preset" type="button" class="flex-1 rounded-lg border py-2 text-xs font-semibold" :class="Math.abs(temperature - preset) < 0.1 ? 'border-blue-500/50 bg-blue-500/20 text-blue-400' : 'border-slate-600 bg-slate-700/50 text-slate-300'" @click="temperature = preset">{{ preset }}°</button>
     </div>
     <div class="flex gap-3">
-      <button type="button" class="flex-1 rounded-xl border border-slate-600 bg-slate-700/50 px-4 py-3 font-semibold text-slate-300" @click="emit('close')">Cancel</button>
-      <button type="button" class="flex-1 rounded-xl bg-blue-500 px-4 py-3 font-semibold text-slate-50" @click="emit('confirm', temperature)">Confirm</button>
+      <button type="button" class="flex-1 rounded-xl border border-slate-600 bg-slate-700/50 px-4 py-3 font-semibold text-slate-300" @click="emit('close')">Annuler</button>
+      <button type="button" class="flex-1 rounded-xl bg-blue-500 px-4 py-3 font-semibold text-slate-50" @click="emit('confirm', temperature)">Confirmer</button>
     </div>
   </DialogShell>
 </template>

@@ -28,19 +28,19 @@ const hasStatus = () => props.sensor.status !== null && props.sensor.status !== 
     </div>
     <div class="flex items-center justify-between">
       <button type="button" class="flex-1 text-center disabled:cursor-default" :disabled="!hasSetpoint()" @click="emit('temperature', sensor)">
-        <span class="block text-xs font-semibold uppercase tracking-wide text-slate-400">Setpoint</span>
+        <span class="block text-xs font-semibold uppercase tracking-wide text-slate-400">Consigne</span>
         <span class="text-sm font-semibold" :class="hasSetpoint() ? 'text-blue-400' : 'text-slate-50'">
           {{ hasSetpoint() ? `${sensor.setpoint_temperature?.toFixed(1)}°C` : "-" }}
         </span>
       </button>
       <span class="mx-1.5 h-7 w-px bg-slate-700" />
       <button type="button" class="flex-1 text-center disabled:cursor-default" :disabled="!hasStatus()" @click="emit('status', sensor)">
-        <span class="block text-xs font-semibold uppercase tracking-wide text-slate-400">Status</span>
+        <span class="block text-xs font-semibold uppercase tracking-wide text-slate-400">État</span>
         <span v-if="sensor.status === '03'" class="mt-1 flex flex-col items-center gap-1 text-xs font-bold text-emerald-500">
-          <span class="h-3 w-3 rounded-full bg-emerald-500"></span>On
+          <span class="h-3 w-3 rounded-full bg-emerald-500"></span>Allumé
         </span>
         <span v-else-if="sensor.status === '02'" class="mt-1 flex flex-col items-center gap-1 text-xs font-bold text-slate-500">
-          <span class="h-3 w-3 rounded-full bg-slate-500 opacity-40"></span>Off
+          <span class="h-3 w-3 rounded-full bg-slate-500 opacity-40"></span>Éteint
         </span>
         <span v-else class="text-sm font-semibold text-slate-50">-</span>
       </button>

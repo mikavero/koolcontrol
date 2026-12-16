@@ -3,11 +3,11 @@ import { isMode, isSpeed, modeLabel, speedLabel } from "./controls"
 
 describe("controls", () => {
   it("labels the supported modes and speeds", () => {
-    expect(modeLabel("1")).toBe("Cooling")
-    expect(modeLabel("2")).toBe("Heating")
-    expect(speedLabel("1")).toBe("Low")
-    expect(speedLabel("2")).toBe("Medium")
-    expect(speedLabel("3")).toBe("Fast")
+    expect(modeLabel("1")).toBe("Climatisation")
+    expect(modeLabel("2")).toBe("Chauffage")
+    expect(speedLabel("1")).toBe("Lente")
+    expect(speedLabel("2")).toBe("Moyenne")
+    expect(speedLabel("3")).toBe("Rapide")
     expect(speedLabel("4")).toBe("Auto")
     expect(speedLabel("9")).toBeNull()
   })
