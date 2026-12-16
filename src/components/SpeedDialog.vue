@@ -26,7 +26,7 @@ function activeClass(speed: Speed): string {
 
 <template>
   <DialogShell labelled-by="speed-title" @close="emit('close')">
-    <h2 id="speed-title" class="mb-4 text-center text-lg font-bold text-slate-50">Choose speed</h2>
+    <h2 id="speed-title" class="mb-4 text-center text-lg font-bold text-slate-50">Choisir la vitesse</h2>
     <button v-for="choice in choices" :key="choice" type="button" class="mb-3 flex w-full items-center gap-3 rounded-xl border px-4 py-3" :class="speed === choice ? activeClass(choice) : 'border-slate-600 bg-slate-700/50 text-slate-300'" @click="emit('select', choice)">
       <span class="flex gap-1" aria-hidden="true">
         <span v-for="level in [1, 2, 3]" :key="level" class="h-4 w-1.5 rounded" :class="barClass(choice, level)"></span>
@@ -34,6 +34,6 @@ function activeClass(speed: Speed): string {
       <span class="flex-1 text-left font-semibold">{{ speedLabel(choice) }}</span>
       <span v-if="speed === choice" class="h-2 w-2 rounded-full bg-current"></span>
     </button>
-    <button type="button" class="mt-4 w-full border-t border-slate-700 pt-4 text-sm font-medium text-slate-400" @click="emit('close')">Cancel</button>
+    <button type="button" class="mt-4 w-full border-t border-slate-700 pt-4 text-sm font-medium text-slate-400" @click="emit('close')">Annuler</button>
   </DialogShell>
 </template>

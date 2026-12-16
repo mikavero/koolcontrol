@@ -3,7 +3,7 @@ export class ApiError extends Error {
   readonly detail: string | null
 
   constructor(status: number, detail: string | null) {
-    super(detail ?? "Unable to connect.")
+    super(detail ?? "Impossible de se connecter.")
     this.name = "ApiError"
     this.status = status
     this.detail = detail

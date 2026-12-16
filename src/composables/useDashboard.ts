@@ -82,7 +82,7 @@ export function createDashboard(dependencies: DashboardDependencies): DashboardC
       })
       .catch(() => {
         weather.value = null
-        weatherError.value = "Unable to load weather"
+        weatherError.value = "Impossible de charger la météo"
       })
       .finally(() => {
         weatherLoading.value = false
@@ -98,7 +98,7 @@ export function createDashboard(dependencies: DashboardDependencies): DashboardC
       }
       if (typeof first.id !== "number") {
         status.value = "error"
-        error.value = "Unable to load data"
+        error.value = "Impossible de charger les données"
         return
       }
 
@@ -112,7 +112,7 @@ export function createDashboard(dependencies: DashboardDependencies): DashboardC
       status.value = "ready"
     } catch (caught) {
       status.value = "error"
-      error.value = messageFrom(caught, "Unable to load data")
+      error.value = messageFrom(caught, "Impossible de charger les données")
     } finally {
       refreshing.value = false
       await weatherPromise
@@ -130,7 +130,7 @@ export function createDashboard(dependencies: DashboardDependencies): DashboardC
       projectMode.value = mode
       actionError.value = null
     } catch (caught) {
-      actionError.value = messageFrom(caught, "Unable to save the change")
+      actionError.value = messageFrom(caught, "Impossible d'enregistrer la modification")
     }
   }
 
@@ -142,7 +142,7 @@ export function createDashboard(dependencies: DashboardDependencies): DashboardC
       globalSpeed.value = speed
       actionError.value = null
     } catch (caught) {
-      actionError.value = messageFrom(caught, "Unable to save the change")
+      actionError.value = messageFrom(caught, "Impossible d'enregistrer la modification")
     }
   }
 
@@ -154,7 +154,7 @@ export function createDashboard(dependencies: DashboardDependencies): DashboardC
       sensors.value = sensors.value.map((sensor) => sensor.id === sensorId ? { ...sensor, setpoint_temperature: temperature } : sensor)
       actionError.value = null
     } catch (caught) {
-      actionError.value = messageFrom(caught, "Unable to save the change")
+      actionError.value = messageFrom(caught, "Impossible d'enregistrer la modification")
     }
   }
 
@@ -166,7 +166,7 @@ export function createDashboard(dependencies: DashboardDependencies): DashboardC
       sensors.value = sensors.value.map((sensor) => sensor.id === sensorId ? { ...sensor, status: statusValue } : sensor)
       actionError.value = null
     } catch (caught) {
-      actionError.value = messageFrom(caught, "Unable to save the change")
+      actionError.value = messageFrom(caught, "Impossible d'enregistrer la modification")
     }
   }
 

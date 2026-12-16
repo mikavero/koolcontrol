@@ -5,10 +5,10 @@ afterEach(() => vi.unstubAllGlobals())
 
 describe("weather", () => {
   it("maps representative conditions and the unknown fallback", () => {
-    expect(getWeatherCondition(0)).toBe("Clear sky")
-    expect(getWeatherCondition(63)).toBe("Moderate rain")
-    expect(getWeatherCondition(95)).toBe("Thunderstorm")
-    expect(getWeatherCondition(123)).toBe("Unknown")
+    expect(getWeatherCondition(0)).toBe("Ciel dégagé")
+    expect(getWeatherCondition(63)).toBe("Pluie modérée")
+    expect(getWeatherCondition(95)).toBe("Orage")
+    expect(getWeatherCondition(123)).toBe("Inconnu")
     expect(getWeatherEmoji(0, true)).toBe("☀️")
     expect(getWeatherEmoji(0, false)).toBe("🌙")
     expect(getWeatherEmoji(82, true)).toBe("🌦️")

@@ -24,7 +24,7 @@ function labelClass(speed: Speed): string {
 
 <template>
   <button type="button" class="flex items-center gap-2 rounded-full bg-slate-700/50 px-3 py-1.5" @click="emit('select')">
-    <span class="text-xs font-semibold uppercase tracking-wide text-slate-400">Speed</span>
+    <span class="text-xs font-semibold uppercase tracking-wide text-slate-400">Vitesse</span>
     <span class="flex items-center gap-1" aria-hidden="true">
       <span v-for="level in [1, 2, 3]" :key="level" class="h-3.5 w-1.5 rounded" :class="barClass(speed, level)" />
     </span>

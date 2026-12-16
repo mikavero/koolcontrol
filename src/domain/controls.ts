@@ -2,14 +2,14 @@ export type Mode = "1" | "2"
 export type Speed = "1" | "2" | "3" | "4"
 export type SensorStatus = "02" | "03"
 
-export function modeLabel(mode: Mode): "Cooling" | "Heating" {
-  return mode === "1" ? "Cooling" : "Heating"
+export function modeLabel(mode: Mode): "Climatisation" | "Chauffage" {
+  return mode === "1" ? "Climatisation" : "Chauffage"
 }
 
-export function speedLabel(speed: string): "Low" | "Medium" | "Fast" | "Auto" | null {
-  if (speed === "1") return "Low"
-  if (speed === "2") return "Medium"
-  if (speed === "3") return "Fast"
+export function speedLabel(speed: string): "Lente" | "Moyenne" | "Rapide" | "Auto" | null {
+  if (speed === "1") return "Lente"
+  if (speed === "2") return "Moyenne"
+  if (speed === "3") return "Rapide"
   if (speed === "4") return "Auto"
   return null
 }

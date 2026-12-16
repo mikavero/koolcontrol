@@ -7,9 +7,9 @@ const { needRefresh, updateServiceWorker } = useRegisterSW()
 <template>
   <div v-if="needRefresh" class="fixed inset-x-0 bottom-0 z-50 border-t border-slate-700 bg-slate-800 p-4">
     <div class="mx-auto flex w-full max-w-[1400px] items-center justify-between gap-4">
-      <p class="text-sm text-slate-50">A new version is available</p>
+      <p class="text-sm text-slate-50">Une nouvelle version est disponible</p>
       <button type="button" class="rounded-xl bg-blue-500 px-4 py-2 text-sm font-semibold text-slate-50" @click="updateServiceWorker(true)">
-        Reload
+        Recharger
       </button>
     </div>
   </div>

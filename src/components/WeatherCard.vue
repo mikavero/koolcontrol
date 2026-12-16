@@ -26,14 +26,14 @@ function temperatureClass(temperature: number): string {
 
 <template>
   <section v-if="loading" class="mb-4 rounded-xl border border-amber-500/30 bg-amber-950/30 p-4 text-center text-sm text-amber-200/70">
-    Loading weather...
+    Chargement de la météo...
   </section>
   <section v-else-if="error || !weather" class="mb-4 rounded-xl border border-red-500/30 bg-red-950/20 p-4 text-center text-sm text-red-400">
-    {{ error || "Weather unavailable" }}
+    {{ error || "Météo indisponible" }}
   </section>
   <section v-else class="mb-4 overflow-hidden rounded-xl border border-amber-500/20 p-4" :style="{ backgroundImage: `linear-gradient(135deg, ${gradient})` }">
     <div class="mb-3 flex items-center justify-between gap-2">
-      <p class="text-xs font-bold uppercase tracking-widest text-amber-400/80">Outdoor Weather</p>
+      <p class="text-xs font-bold uppercase tracking-widest text-amber-400/80">Météo extérieure</p>
       <p class="flex items-center gap-1 text-sm font-medium text-amber-200/80"><span aria-hidden="true">📍</span>{{ weather.location }}</p>
     </div>
     <div class="mb-3 flex flex-wrap items-center justify-between gap-3">
@@ -45,7 +45,7 @@ function temperatureClass(temperature: number): string {
       </div>
       <div class="text-right">
         <p class="font-semibold text-amber-100/90">{{ getWeatherCondition(weather.weatherCode) }}</p>
-        <p class="text-sm text-amber-200/50">Feels like {{ weather.feelsLike.toFixed(0) }}°</p>
+        <p class="text-sm text-amber-200/50">Ressenti {{ weather.feelsLike.toFixed(0) }}°</p>
       </div>
     </div>
     <div class="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 border-t border-amber-500/20 pt-3 text-sm font-semibold">
